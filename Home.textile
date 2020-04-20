@@ -1,63 +1,11 @@
+If you are still work on the project, you still need to show the overall framework of your project - e.g., your dataset, goal, algorithm, platforms etc.3
 
-import arcpy
-arcpy.env.overwriteOutput = True
+The dataset I used was Nighttime Light data from https://ngdc.noaa.gov/eog/data/web_data/v4composites/F182013.v4.tar
+# select F182013.v4c_web.stable_lights.avg_vis 
 
+I also 
 
+https://cidportal.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_MT_GLOBE_R2019A/GHS_POP_E2015_GLOBE_R2019A_54009_250/V1-0/GHS_POP_E2015_GLOBE_R2019A_54009_250_V1_0.zip
 
-out_folder_path = "C:/Users/erika/OneDrive - The University of Colorado Denver/E1" 
-out_name = "fGDB.gdb"
-
-
-arcpy.CreateFileGDB_management(out_folder_path, out_name)
-
-
-
-selection = "{field} = '{val}'".format(field= 'GID_0', val= 'USA')# this extra step is to avoid errors reading field
-usa = arcpy.SelectLayerByAttribute_management("/fGDB.gdb/gadm36_shp", "NEW_SELECTION",selection)
-
-arcpy.CopyFeatures_management(usa, "/fGDB.gdb/usa")
-
-
-arcpy.Dissolve_management(usa, "/fGDB.gdb/usa_states","NAME_1", "", "", "")
-print(arcpy.GetMessages())
-
-
-
-arcpy.env.workspace = "C:/Users/erika/OneDrive - The University of Colorado Denver/E1"
-inZoneData = "/fGDB.gdb/usa_states"
-zoneField = "NAME_1"
-inValueRaster = "F182013.tif" 
-outTable = "zonalstatsumntl.dbf"
-
-
-arcpy.CheckOutExtension("Spatial")
-from arcpy.sa import *
-
-
-ntlZonalStatistics = ZonalStatisticsAsTable(inZoneData, zoneField, inValueRaster,outTable)
-
-
-
-arcpy.env.workspace = "C:/Users/erika/OneDrive - The University of Colorado Denver/E1"
-inZoneData = "/fGDB.gdb/usa_states"
-zoneField = "NAME_1"
-inValueRaster = "GHS_POP.tif" 
-outTable = "zonalstatpopulation.dbf"
-
-
-arcpy.CheckOutExtension("Spatial")
-from arcpy.sa import *
-
-
-ntlZonalStatistics = ZonalStatisticsAsTable(inZoneData, zoneField, inValueRaster,outTable)
-
-
-
-
-arcpy.env.workspace = "C:/Users/erika/OneDrive - The University of Colorado Denver/E1"
-
-in_features = ['gadm36.shp']
-out_location = '/fGDB.gdb'
- 
-
-arcpy.FeatureClassToGeodatabase_conversion(in_features, out_location)
+# Downlod boundary files
+# https://biogeo.ucdavis.edu/data/gadm3.6/gadm36_levels_shp.zip
