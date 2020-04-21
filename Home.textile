@@ -1,11 +1,25 @@
-If you are still work on the project, you still need to show the overall framework of your project - e.g., your dataset, goal, algorithm, platforms etc.3
+For my project, I decided to study the relationship between Nighttime light and GDP in the United States. I decided to study this at a state level to understand the GDP between states and how Nighttime light is related to that.
+
+
+Night time light pollution can determine many different things occurring around the globe, including population, socioeconomic, pollution, and many more factors. Night time light around the globe is usually an effect of rapid growth or urbanization in a certain part of the world. By measuring night time light indexes, there are many patterns that can be discovered around the world that scientists can use to understand trends(https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0139779). By studying these trends, scientists can infer about future data or discover trends that weren’t seen before. Much of the brightness at night is usually caused by anthropogenic factors, however there are other reasons for generating night time light in non-urbanized areas such as burning agriculture, natural gas, fishing vessels, and others (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0139779). When studying night time light pollution, along with tracking populations of places it can also track energy consumption as well as greenhouse gas emissions. The general consensus of scientists studying night time light is that the areas with more nigh time light activity is a good indicator of higher economic sectors. This means that night time light could be a good indicator of GDP (https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0139779). 
+	
+Night time light data is recorded by the Defense Meteorological Satellite Program in the National Geophysical Data Center. This data is part of the NOAA National Centers for Environmental Information. The satellites that collect the data use polar orbiting satellites that provide full coverage of the globe twice a day. The satellites detect low levels of visible-near infrared radiance at night. This can detect many different things including clouds, lights, industrial sits, gas flares, lightning, and many other illuminating features (https://sos.noaa.gov/datasets/nighttime-lights/).
+
+
+
+
+
+Tests will be run on Jupyter notebook to receive the zonal statistics for both Nighttime light and population in the United States. Once receiving these zonal statistics results, they will be imported into CSVs. The CSVs will then be imported into Azure Machine Learning studio. I have also downloaded sub-national GDP data. Then on Azure Machine Learning Studio I will study the relationship between GDP and Nighttime light.
+
+
 
 The dataset I used was Nighttime Light data from https://ngdc.noaa.gov/eog/data/web_data/v4composites/F182013.v4.tar
-# select F182013.v4c_web.stable_lights.avg_vis 
 
-I also 
+I also used population data from https://cidportal.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_MT_GLOBE_R2019A/GHS_POP_E2015_GLOBE_R2019A_54009_250/V1-0/GHS_POP_E2015_GLOBE_R2019A_54009_250_V1_0.zip
 
-https://cidportal.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_MT_GLOBE_R2019A/GHS_POP_E2015_GLOBE_R2019A_54009_250/V1-0/GHS_POP_E2015_GLOBE_R2019A_54009_250_V1_0.zip
+My boundary files were downloaded from https://biogeo.ucdavis.edu/data/gadm3.6/gadm36_levels_shp.zip
 
-# Downlod boundary files
-# https://biogeo.ucdavis.edu/data/gadm3.6/gadm36_levels_shp.zip
+My subnational GDP data was downloaded by bea.gov
+
+
+
